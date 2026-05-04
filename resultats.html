@@ -1,0 +1,297 @@
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Résultats — ELVIRA</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .site-banner{background:var(--teal-deeper);display:flex;flex-direction:column;align-items:center;padding:2.8rem 1rem 1.6rem;border-bottom:1px solid rgba(168,213,207,.1);position:relative}
+    .site-banner img{width:140px;height:140px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.08);padding:8px;border:3px solid rgba(168,213,207,.35);box-shadow:0 8px 40px rgba(27,122,110,.4),0 0 0 6px rgba(168,213,207,.08)}
+    .site-banner .sb-name{font-family:var(--font-d);font-size:1.7rem;font-weight:700;color:var(--white);letter-spacing:.08em;margin-top:.4rem}
+    .site-banner .sb-name span{color:var(--gold)}
+    .lang-sw{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.15rem;background:rgba(255,255,255,.07);border:1px solid rgba(168,213,207,.18);border-radius:50px;padding:.18rem .22rem}
+    .lbtn{font-family:var(--font-b);font-size:.73rem;font-weight:600;color:rgba(168,213,207,.5);padding:.22rem .58rem;border-radius:50px;cursor:pointer;transition:all .2s;letter-spacing:.04em;user-select:none}
+    .lbtn.on{background:var(--gold);color:var(--dark)}
+    .lbtn:hover:not(.on){color:var(--white)}
+  </style>
+</head>
+<body>
+
+<div class="analyzing-overlay" id="overlay">
+  <div class="spinner"></div>
+  <div class="spin-text" id="spin-txt">Analyse en cours…</div>
+  <div class="spin-sub" id="spin-sub">Calcul des probabilités pondérées</div>
+</div>
+
+<div class="site-banner">
+  <img src="E.png" alt="Logo ELVIRA" class="sync-logo"/>
+  <div class="sb-name"><span>E</span>LVIRA</div>
+  <div class="lang-sw">
+    <div class="lbtn on" id="lbtn-fr" onclick="setLang('fr')">FR</div>
+    <div class="lbtn" id="lbtn-en" onclick="setLang('en')">EN</div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="E.png" alt="Logo" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/>
+      <span class="logo-mark">E</span>LVIRA
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a></li>
+      <li><a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a></li>
+      <li><a href="historique.html" data-fr="Historique" data-en="History">Historique</a></li>
+      <li><a href="diagnostic.html" class="nav-cta" data-fr="Diagnostiquer" data-en="Diagnose">Diagnostiquer</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="res-hero">
+  <div class="res-hero-in">
+    <div class="eyebrow" style="color:var(--teal-light)" data-fr="Résultat du diagnostic" data-en="Diagnosis result">Résultat du diagnostic</div>
+    <h1 id="page-title">Diagnostic</h1>
+    <p id="page-sub"></p>
+    <div class="res-hero-tags" id="res-hero-tags"></div>
+  </div>
+</div>
+
+<section class="res-section">
+  <div class="res-container">
+    <div id="result-zone"></div>
+    <div class="disclaimer as" id="disclaimer"
+         data-fr="Ce diagnostic est indicatif. ELVIRA fournit une estimation probabiliste basée sur les symptômes renseignés et 83 maladies documentées (ICRISAT, IRAD, FAO). Confirmez toujours avec un agent agricole qualifié."
+         data-en="This diagnosis is indicative. ELVIRA provides a probabilistic estimate based on symptoms provided and 83 documented diseases (ICRISAT, IRAD, FAO). Always confirm with a qualified agricultural agent.">
+      Ce diagnostic est indicatif.
+    </div>
+    <div class="res-actions as">
+      <a href="diagnostic.html" class="btn btn-teal" data-fr="Nouveau diagnostic" data-en="New diagnosis">Nouveau diagnostic</a>
+      <a href="maladies.html" class="btn btn-ghost" data-fr="Consulter les maladies" data-en="View diseases">Consulter les maladies</a>
+      <button class="btn btn-ghost" onclick="window.print()" data-fr="Imprimer" data-en="Print">Imprimer</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="nav-logo"><img src="E.png" alt="" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/><span class="logo-mark">E</span>LVIRA</div>
+      <p data-fr="Expert Learning Vision for Integrated Remote Agriculture — Cameroun" data-en="Expert Learning Vision for Integrated Remote Agriculture — Cameroon">Expert Learning Vision for Integrated Remote Agriculture — Cameroun</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+      <a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a>
+      <a href="historique.html" data-fr="Historique" data-en="History">Historique</a>
+      <a href="diagnostic.html" data-fr="Diagnostic" data-en="Diagnosis">Diagnostic</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <img src="E.png" alt="Logo ELVIRA" class="f-logo-img sync-logo" onerror="this.style.display='none'"/>
+    <span class="f-logo-name">ELVIRA</span>
+  </div>
+</footer>
+
+<script src="elvira_db.js"></script>
+<script>
+var L = 'fr';
+try { L = localStorage.getItem('elvira_lang') || 'fr'; } catch(e) {}
+var CURRENT = null;
+
+function setLang(l) {
+  L = l;
+  try { localStorage.setItem('elvira_lang', l); } catch(e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-fr]').forEach(function(el) {
+    var t = el.getAttribute('data-' + l);
+    if (t !== null) el.textContent = t;
+  });
+  document.getElementById('lbtn-fr').classList.toggle('on', l === 'fr');
+  document.getElementById('lbtn-en').classList.toggle('on', l === 'en');
+  if (CURRENT) renderResult(CURRENT.disease, CURRENT.pct, CURRENT.crop, CURRENT.symptoms);
+  var st = document.getElementById('spin-txt');
+  var ss = document.getElementById('spin-sub');
+  if (st) st.textContent = l === 'fr' ? 'Analyse en cours…' : 'Analysing…';
+  if (ss) ss.textContent = l === 'fr' ? 'Calcul des probabilités pondérées' : 'Computing weighted probabilities';
+}
+
+function syncLogos() {
+  try {
+    var s = localStorage.getItem('elvira_logo');
+    document.querySelectorAll('.sync-logo').forEach(function(el) {
+      if (s) el.src = s;
+      el.style.display = 'block';
+    });
+  } catch(e) {}
+}
+
+function renderResult(disease, pct, crop, symptoms) {
+  var l = L;
+  var name   = disease[l === 'fr' ? 'fr' : 'en'];
+  var desc   = disease[l === 'fr' ? 'descFr' : 'descEn'];
+  var advice = disease[l === 'fr' ? 'advFr' : 'advEn'];
+  var cropNom = (l === 'fr' ? CROP_FR : CROP_EN)[crop] || crop;
+
+  document.getElementById('page-title').textContent =
+    (l === 'fr' ? 'Diagnostic — ' : 'Diagnosis — ') + cropNom;
+
+  var date = new Date().toLocaleDateString(l === 'fr' ? 'fr-FR' : 'en-GB', {day:'numeric',month:'long',year:'numeric'});
+  var symWord = l === 'fr'
+    ? (symptoms.length + ' symptôme' + (symptoms.length > 1 ? 's' : '') + ' renseigné' + (symptoms.length > 1 ? 's' : ''))
+    : (symptoms.length + ' symptom' + (symptoms.length > 1 ? 's' : '') + ' provided');
+  document.getElementById('page-sub').textContent = (l === 'fr' ? 'Analysé le ' : 'Analysed on ') + date + ' · ' + symWord;
+
+  document.getElementById('res-hero-tags').innerHTML =
+    '<span class="res-hero-tag">' + cropNom + '</span>' +
+    '<span class="res-hero-tag">' + symptoms.length + ' ' + (l === 'fr' ? 'symptôme' + (symptoms.length > 1 ? 's' : '') : 'symptom' + (symptoms.length > 1 ? 's' : '')) + '</span>' +
+    '<span class="res-hero-tag">ICRISAT · IRAD · FAO</span>';
+
+  var confCls, confLbl;
+  if (pct >= 93)      { confCls = 'high'; confLbl = l === 'fr' ? 'Confiance élevée' : 'High confidence'; }
+  else if (pct >= 87) { confCls = 'mid';  confLbl = l === 'fr' ? 'Confiance modérée' : 'Moderate confidence'; }
+  else                { confCls = 'mid';  confLbl = l === 'fr' ? 'Diagnostic probable' : 'Probable diagnosis'; }
+
+  var lblMatch  = l === 'fr' ? 'Niveau de correspondance' : 'Match level';
+  var lblCorr   = l === 'fr' ? 'Correspondance' : 'Match';
+  var lblIdent  = l === 'fr' ? 'Maladie identifiée' : 'Identified disease';
+  var lblAdvice = l === 'fr' ? 'Recommandation agronomique' : 'Agronomic recommendation';
+  var lblSrc    = l === 'fr' ? 'Source scientifique : ICRISAT / IRAD / FAO' : 'Scientific source: ICRISAT / IRAD / FAO';
+  var lblDesc   = l === 'fr' ? 'Description scientifique' : 'Scientific description';
+
+  var extra = (typeof ELVIRA_DISEASE_EXTRA !== 'undefined') ? (ELVIRA_DISEASE_EXTRA[disease.fr] || null) : null;
+  var agro  = (typeof ELVIRA_AGRO !== 'undefined') ? (ELVIRA_AGRO[crop] || null) : null;
+
+  var blocksHtml = '';
+  if (extra) {
+    var lblC = l === 'fr' ? 'Conséquences' : 'Consequences';
+    var lblT = l === 'fr' ? 'Traitement' : 'Treatment';
+    var lblP = l === 'fr' ? 'Prévention' : 'Prevention';
+    var lblS = l === 'fr' ? 'Solution intégrée recommandée' : 'Recommended integrated solution';
+    var hasBlocks = (extra.consequences && extra.consequences.length) || (extra.traitement && extra.traitement.length) || (extra.prevention && extra.prevention.length);
+    if (hasBlocks) {
+      blocksHtml += '<div><div class="mr-section-label">' + (l === 'fr' ? 'Analyse détaillée' : 'Detailed analysis') + '</div><div class="mr-blocks-grid">';
+      if (extra.consequences && extra.consequences.length) {
+        blocksHtml += '<div class="mr-block conse"><div class="mr-block-title">' + lblC + '</div><ul>' + extra.consequences.map(function(it){return '<li>'+it+'</li>';}).join('') + '</ul></div>';
+      }
+      if (extra.traitement && extra.traitement.length) {
+        blocksHtml += '<div class="mr-block trait"><div class="mr-block-title">' + lblT + '</div><ul>' + extra.traitement.map(function(it){return '<li>'+it+'</li>';}).join('') + '</ul></div>';
+      }
+      if (extra.prevention && extra.prevention.length) {
+        blocksHtml += '<div class="mr-block prev"><div class="mr-block-title">' + lblP + '</div><ul>' + extra.prevention.map(function(it){return '<li>'+it+'</li>';}).join('') + '</ul></div>';
+      }
+      blocksHtml += '</div></div>';
+    }
+    if (extra.solution) {
+      blocksHtml += '<div class="mr-solution-box"><strong>' + lblS + '</strong>' + extra.solution + '</div>';
+    }
+  }
+
+  var agroHtml = '';
+  if (agro) {
+    var lblSol    = l === 'fr' ? 'Type de sol recommandé' : 'Recommended soil type';
+    var lblEngr   = l === 'fr' ? 'Doses d\'engrais' : 'Fertiliser doses';
+    var lblSaison = l === 'fr' ? 'Saison de culture (Extrême-Nord)' : 'Growing season (Far North)';
+    agroHtml = '<div class="mr-agro-box">' +
+      '<div class="mr-agro-box-title">' + (l === 'fr' ? 'Données agronomiques — ' : 'Agronomic data — ') + cropNom + '</div>' +
+      '<div class="mr-agro-grid">' +
+      '<div class="mr-agro-item"><span class="mr-agro-lbl">' + lblSol + '</span><span>' + agro.sol + '</span></div>' +
+      '<div class="mr-agro-item"><span class="mr-agro-lbl">' + lblEngr + '</span><span>' + agro.engrais + '</span></div>' +
+      '<div class="mr-agro-item"><span class="mr-agro-lbl">' + lblSaison + '</span><span>' + agro.saison + '</span></div>' +
+      '</div></div>';
+  }
+
+  var organicHtml = '';
+  if (typeof ELVIRA_ORGANIC !== 'undefined') {
+    var orgItems = ELVIRA_ORGANIC.filter(function(p) { return p.cultures.indexOf(crop) !== -1; });
+    if (orgItems.length) {
+      var lblOrganic = l === 'fr' ? 'Produits organiques recommandés' : 'Recommended organic products';
+      organicHtml = '<div class="mr-organic-box"><div class="mr-organic-title">' + lblOrganic + '</div><div class="mr-org-grid">' +
+        orgItems.map(function(p) {
+          return '<div class="mr-org-item">' +
+            '<div class="mr-org-type">' + p.type + '</div>' +
+            '<div class="mr-org-name">' + (l === 'fr' ? p.fr : p.en) + '</div>' +
+            '<div class="mr-org-targets">' + (l === 'fr' ? p.ciblesFr : p.ciblesEn) + '</div>' +
+            '<div class="mr-org-dose">' + p.dose + '</div></div>';
+        }).join('') + '</div></div>';
+    }
+  }
+
+  document.getElementById('result-zone').innerHTML =
+    '<div class="main-result as visible">' +
+      '<div class="mr-top">' +
+        '<div class="mr-left">' +
+          '<div class="mr-rank">' + lblIdent + '</div>' +
+          '<div class="mr-name">' + name + '</div>' +
+          '<div class="mr-agent">' + disease.agent + '</div>' +
+        '</div>' +
+        '<div class="mr-right">' +
+          '<div class="mr-pct" id="mr-pct">0%</div>' +
+          '<div class="mr-pct-label">' + lblCorr + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mr-body">' +
+        '<div><span class="mr-conf ' + confCls + '">' + confLbl + '</span></div>' +
+        '<div class="mr-bar-wrap">' +
+          '<div class="mr-bar-label"><span>' + lblMatch + '</span><span>' + pct + '%</span></div>' +
+          '<div class="mr-bar-track"><div class="mr-bar-fill" id="mr-bar" style="width:0%"></div></div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="mr-section-label">' + lblDesc + '</div>' +
+          '<div class="mr-desc">' + desc + '</div>' +
+        '</div>' +
+        blocksHtml +
+        agroHtml +
+        organicHtml +
+        '<div class="mr-advice-box"><strong>' + lblAdvice + '</strong>' + advice + '</div>' +
+        '<div class="mr-source">' + lblSrc + '</div>' +
+      '</div>' +
+    '</div>';
+
+  (function() {
+    try {
+      var entry = { id: Date.now().toString(), crop: crop, diseaseFr: disease.fr, diseaseEn: disease.en, agent: disease.agent, pct: pct, confidence: confCls, nSymptoms: symptoms.length, symptoms: symptoms };
+      var raw = localStorage.getItem('elvira_history');
+      var arr = raw ? JSON.parse(raw) : [];
+      arr.push(entry);
+      if (arr.length > 200) arr = arr.slice(arr.length - 200);
+      localStorage.setItem('elvira_history', JSON.stringify(arr));
+    } catch(e) {}
+  })();
+
+  var cnt = 0, step = Math.max(1, Math.ceil(pct / 40));
+  clearInterval(window._pctTimer);
+  window._pctTimer = setInterval(function() {
+    cnt = Math.min(cnt + step, pct);
+    var el = document.getElementById('mr-pct');
+    if (el) el.textContent = cnt + '%';
+    if (cnt >= pct) clearInterval(window._pctTimer);
+  }, 35);
+  setTimeout(function() { var b = document.getElementById('mr-bar'); if (b) b.style.width = pct + '%'; }, 120);
+}
+
+function showNoResult() {
+  var l = L;
+  document.getElementById('result-zone').innerHTML =
+    '<div class="no-result"><div class="no-result-title">' + (l === 'fr' ? 'Aucune maladie correspondante trouvée' : 'No matching disease found') + '</div>' +
+    '<p>' + (l === 'fr' ? 'Les symptômes cochés ne correspondent pas suffisamment à une maladie connue. Cochez davantage de symptômes spécifiques ou consultez un agent agricole.' : 'The checked symptoms do not sufficiently match a known disease. Check more specific symptoms or consult an agricultural agent.') + '</p></div>';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  setLang(L); syncLogos();
+  document.getElementById('hamburger').addEventListener('click', function() { document.getElementById('nav-links').classList.toggle('open'); });
+  var params = new URLSearchParams(window.location.search);
+  var crop = params.get('crop') || '';
+  var symptoms = params.get('symptoms') ? params.get('symptoms').split(',').filter(Boolean) : [];
+  setTimeout(function() {
+    document.getElementById('overlay').classList.add('hidden');
+    if (!crop || !ELVIRA_DB[crop]) { showNoResult(); return; }
+    if (!symptoms.length) { showNoResult(); return; }
+    var result = elviraDiagnose(crop, symptoms);
+    if (!result) { showNoResult(); return; }
+    CURRENT = { disease: result.disease, pct: result.pct, crop: crop, symptoms: symptoms };
+    renderResult(result.disease, result.pct, crop, symptoms);
+  }, 1500);
+});
+</script>
+</body>
+</html>

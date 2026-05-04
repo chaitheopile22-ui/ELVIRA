@@ -1,0 +1,181 @@
+<html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ELVIRA — Diagnostic des Maladies des Plantes</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .site-banner{background:var(--teal-deeper);display:flex;flex-direction:column;align-items:center;padding:2.8rem 1rem 1.6rem;border-bottom:1px solid rgba(168,213,207,.1);position:relative}
+    .site-banner img{width:140px;height:140px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.08);padding:8px;border:3px solid rgba(168,213,207,.35);box-shadow:0 8px 40px rgba(27,122,110,.4),0 0 0 6px rgba(168,213,207,.08)}
+    .site-banner .sb-name{font-family:var(--font-d);font-size:1.7rem;font-weight:700;color:var(--white);letter-spacing:.08em;margin-top:.65rem}
+    .site-banner .sb-name span{color:var(--gold)}
+    .lang-sw{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.15rem;background:rgba(255,255,255,.07);border:1px solid rgba(168,213,207,.18);border-radius:50px;padding:.18rem .22rem}
+    .lbtn{font-family:var(--font-b);font-size:.73rem;font-weight:600;color:rgba(168,213,207,.5);padding:.22rem .58rem;border-radius:50px;cursor:pointer;transition:all .2s;letter-spacing:.04em;user-select:none}
+    .lbtn.on{background:var(--gold);color:var(--dark)}
+    .lbtn:hover:not(.on){color:var(--white)}
+  </style>
+</head>
+<body>
+
+<div class="site-banner">
+  <img src="E.png" alt="Logo ELVIRA" class="sync-logo" onerror="this.style.display='none'"/>
+  <div class="sb-name"><span>E</span>LVIRA</div>
+  <div class="lang-sw">
+    <div class="lbtn on" id="lbtn-fr" onclick="setLang('fr')">FR</div>
+    <div class="lbtn" id="lbtn-en" onclick="setLang('en')">EN</div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="E.png" alt="Logo" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/>
+      <span class="logo-mark">E</span>LVIRA
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="active" data-fr="Accueil" data-en="Home">Accueil</a></li>
+      <li><a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a></li>
+      <li><a href="historique.html" data-fr="Historique" data-en="History">Historique</a></li>
+      <li><a href="diagnostic.html" class="nav-cta" data-fr="Diagnostiquer" data-en="Diagnose">Diagnostiquer</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<header class="hero">
+  <div class="hero-bg"><div class="hero-mesh"></div><div class="hero-grid"></div><div class="hero-blob blob1"></div><div class="hero-blob blob2"></div></div>
+  <div class="hero-inner" style="justify-content:center;align-items:center">
+    <div class="hero-content" style="max-width:700px;text-align:center;margin:0 auto;float:none">
+      <div class="hero-badge au" style="animation-delay:.1s;margin:0 auto 1.3rem"><span class="badge-dot"></span><span data-fr="Cameroun" data-en="Cameroon">Cameroun</span></div>
+      <h1 class="hero-title au" style="animation-delay:.24s">
+        <span data-fr="Diagnostiquez les" data-en="Diagnose the">Diagnostiquez les</span><br/>
+        <em><span data-fr="maladies" data-en="diseases">maladies</span></em><span data-fr=" de vos" data-en=" of your"> de vos</span><br/>
+        <span data-fr="plantes" data-en="plants">plantes</span>
+      </h1>
+      <p class="hero-sub au" style="animation-delay:.38s;margin-left:auto;margin-right:auto" data-fr="ELVIRA identifie la maladie la plus probable parmi 83 maladies scientifiquement documentées — fondé sur les données ICRISAT, IRAD et FAO pour le Cameroun." data-en="ELVIRA identifies the most likely disease from 83 scientifically documented diseases — based on ICRISAT, IRAD and FAO data for Cameroon.">ELVIRA identifie la maladie la plus probable parmi 83 maladies scientifiquement documentées — fondé sur les données ICRISAT, IRAD et FAO pour le Cameroun.</p>
+      <div class="hero-actions au" style="animation-delay:.52s;justify-content:center">
+        <a href="diagnostic.html" class="btn btn-primary"><span data-fr="Lancer un diagnostic" data-en="Start a diagnosis">Lancer un diagnostic</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="maladies.html" class="btn btn-ghost"><span data-fr="Voir les maladies" data-en="View diseases">Voir les maladies</span></a>
+      </div>
+      <div class="hero-stats au" style="animation-delay:.66s;justify-content:center">
+        <div class="stat"><span class="stat-num">13</span><span class="stat-lbl" data-fr="Cultures" data-en="Crops">Cultures</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-num">83</span><span class="stat-lbl" data-fr="Maladies" data-en="Diseases">Maladies</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-lbl" data-fr="Gratuit" data-en="Free">Gratuit</span></div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<section class="section how">
+  <div class="container">
+    <div class="eyebrow" data-fr="Comment ça marche" data-en="How it works">Comment ça marche</div>
+    <h2 class="sec-title" data-fr="Quatre étapes simples" data-en="Four simple steps">Quatre étapes simples</h2>
+    <div class="steps">
+      <div class="step as"><div class="step-n">01</div><h3 data-fr="Choisissez votre culture" data-en="Choose your crop">Choisissez votre culture</h3><p data-fr="Sélectionnez parmi les 13 cultures du Cameroun." data-en="Select from the 13 crops of Cameroon.">Sélectionnez parmi les 13 cultures du Cameroun.</p></div>
+      <div class="step as" style="transition-delay:.1s"><div class="step-n">02</div><h3 data-fr="Cochez les symptômes" data-en="Check the symptoms">Cochez les symptômes</h3><p data-fr="Indiquez les symptômes visibles sur feuilles, tiges, racines et grains." data-en="Indicate visible symptoms on leaves, stems, roots and grains.">Indiquez les symptômes visibles sur feuilles, tiges, racines et grains.</p></div>
+      <div class="step as" style="transition-delay:.2s"><div class="step-n">03</div><h3 data-fr="Obtenez le diagnostic" data-en="Get the diagnosis">Obtenez le diagnostic</h3><p data-fr="ELVIRA identifie la maladie la plus probable avec son niveau de confiance." data-en="ELVIRA identifies the most likely disease with its confidence level.">ELVIRA identifie la maladie la plus probable avec son niveau de confiance.</p></div>
+      <div class="step as" style="transition-delay:.3s"><div class="step-n">04</div><h3 data-fr="Passez à l'action" data-en="Take action">Passez à l'action</h3><p data-fr="Consultez les recommandations et confirmez avec un agent agricole." data-en="Review recommendations and confirm with an agricultural agent.">Consultez les recommandations et confirmez avec un agent agricole.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section cultures">
+  <div class="container">
+    <div class="eyebrow" data-fr="Cultures couvertes" data-en="Covered crops">Cultures couvertes</div>
+    <h2 class="sec-title" data-fr="13 cultures du Cameroun" data-en="13 crops of Cameroon">13 cultures du Cameroun</h2>
+    <div class="cult-grid" id="cult-grid">
+      <a href="diagnostic.html?culture=sorgho"   class="cult-card as"><span class="cult-name" data-fr="Sorgho" data-en="Sorghum">Sorgho</span><span class="cult-nb" data-fr="10 maladies" data-en="10 diseases">10 maladies</span></a>
+      <a href="diagnostic.html?culture=mil"       class="cult-card as" style="transition-delay:.06s"><span class="cult-name" data-fr="Mil" data-en="Millet">Mil</span><span class="cult-nb" data-fr="9 maladies" data-en="9 diseases">9 maladies</span></a>
+      <a href="diagnostic.html?culture=niebe"     class="cult-card as" style="transition-delay:.12s"><span class="cult-name" data-fr="Niébé" data-en="Cowpea">Niébé</span><span class="cult-nb" data-fr="5 maladies" data-en="5 diseases">5 maladies</span></a>
+      <a href="diagnostic.html?culture=arachide"  class="cult-card as" style="transition-delay:.18s"><span class="cult-name" data-fr="Arachide" data-en="Groundnut">Arachide</span><span class="cult-nb" data-fr="10 maladies" data-en="10 diseases">10 maladies</span></a>
+      <a href="diagnostic.html?culture=coton"     class="cult-card as" style="transition-delay:.24s"><span class="cult-name" data-fr="Coton" data-en="Cotton">Coton</span><span class="cult-nb" data-fr="8 maladies" data-en="8 diseases">8 maladies</span></a>
+      <a href="diagnostic.html?culture=oignon"    class="cult-card as" style="transition-delay:.3s"><span class="cult-name" data-fr="Oignon" data-en="Onion">Oignon</span><span class="cult-nb" data-fr="4 maladies" data-en="4 diseases">4 maladies</span></a>
+      <a href="diagnostic.html?culture=sesame"    class="cult-card as" style="transition-delay:.36s"><span class="cult-name" data-fr="Sésame" data-en="Sesame">Sésame</span><span class="cult-nb" data-fr="3 maladies" data-en="3 diseases">3 maladies</span></a>
+      <a href="diagnostic.html?culture=mais"      class="cult-card as" style="transition-delay:.42s"><span class="cult-name" data-fr="Maïs" data-en="Maize">Maïs</span><span class="cult-nb" data-fr="9 maladies" data-en="9 diseases">9 maladies</span></a>
+      <a href="diagnostic.html?culture=tomate"      class="cult-card as" style="transition-delay:.48s"><span class="cult-name" data-fr="Tomate" data-en="Tomato">Tomate</span><span class="cult-nb" data-fr="6 maladies" data-en="6 diseases">6 maladies</span></a>
+      <a href="diagnostic.html?culture=piment"       class="cult-card as" style="transition-delay:.54s"><span class="cult-name" data-fr="Piment" data-en="Pepper">Piment</span><span class="cult-nb" data-fr="5 maladies" data-en="5 diseases">5 maladies</span></a>
+      <a href="diagnostic.html?culture=banane"       class="cult-card as" style="transition-delay:.60s"><span class="cult-name" data-fr="Banane Plantain" data-en="Plantain Banana">Banane Plantain</span><span class="cult-nb" data-fr="5 maladies" data-en="5 diseases">5 maladies</span></a>
+      <a href="diagnostic.html?culture=patate_douce" class="cult-card as" style="transition-delay:.66s"><span class="cult-name" data-fr="Patate Douce" data-en="Sweet Potato">Patate Douce</span><span class="cult-nb" data-fr="5 maladies" data-en="5 diseases">5 maladies</span></a>
+      <a href="diagnostic.html?culture=riz"          class="cult-card as" style="transition-delay:.72s"><span class="cult-name" data-fr="Riz" data-en="Rice">Riz</span><span class="cult-nb" data-fr="4 maladies" data-en="4 diseases">4 maladies</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section quote-s">
+  <div class="container">
+    <img src="E.png" alt="Logo ELVIRA" class="q-logo sync-logo" onerror="this.style.display='none'"/>
+    <blockquote class="big-q as">
+      <p data-fr="« J'arrose mes plantes chaque jour, mais elles continuent de sécher… »" data-en="« I water my plants every day, but they keep drying out… »">« J'arrose mes plantes chaque jour, mais elles continuent de sécher… »</p>
+      <cite data-fr="— Agriculteur, région de Maroua, Cameroun" data-en="— Farmer, Maroua region, Cameroon">— Agriculteur, région de Maroua, Cameroun</cite>
+    </blockquote>
+    <p class="q-body as" style="transition-delay:.15s;text-align:center;margin-left:auto;margin-right:auto" data-fr="Ce problème touche des milliers d'agriculteurs du Sahel. ELVIRA est conçu pour y répondre — un outil accessible depuis n'importe quel téléphone, fondé sur des données scientifiques ICRISAT, IRAD et FAO." data-en="This problem affects thousands of Sahelian farmers. ELVIRA is designed to address it — a tool accessible from any phone, based on ICRISAT, IRAD and FAO scientific data.">Ce problème touche des milliers d'agriculteurs du Sahel. ELVIRA est conçu pour y répondre — un outil accessible depuis n'importe quel téléphone, fondé sur des données scientifiques ICRISAT, IRAD et FAO.</p>
+    <a href="diagnostic.html" class="btn btn-primary as" style="transition-delay:.28s"><span data-fr="Commencer maintenant" data-en="Get started now">Commencer maintenant</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="nav-logo"><img src="E.png" alt="" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/><span class="logo-mark">E</span>LVIRA</div>
+      <p data-fr="Expert Learning Vision for Integrated Remote Agriculture — Cameroun" data-en="Expert Learning Vision for Integrated Remote Agriculture — Cameroon">Expert Learning Vision for Integrated Remote Agriculture — Cameroun</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+      <a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a>
+      <a href="historique.html" data-fr="Historique" data-en="History">Historique</a>
+      <a href="diagnostic.html" data-fr="Diagnostic" data-en="Diagnosis">Diagnostic</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <img src="E.png" alt="Logo ELVIRA" class="f-logo-img sync-logo" onerror="this.style.display='none'"/>
+    <span class="f-logo-name">ELVIRA</span>
+  </div>
+</footer>
+
+<script src="elvira_db.js"></script>
+<script>
+/* ── Système de langue unifié ── */
+var L = 'fr';
+try { L = localStorage.getItem('elvira_lang') || 'fr'; } catch(e) {}
+
+function setLang(l) {
+  L = l;
+  try { localStorage.setItem('elvira_lang', l); } catch(e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-fr]').forEach(function(el) {
+    var t = el.getAttribute('data-' + l);
+    if (t !== null) el.textContent = t;
+  });
+  document.getElementById('lbtn-fr').classList.toggle('on', l === 'fr');
+  document.getElementById('lbtn-en').classList.toggle('on', l === 'en');
+  // Carte preview : met à jour le nom de la maladie
+  var pc = document.getElementById('pc-name');
+  var pcCrop = document.getElementById('pc-crop');
+  if (pc) { pc.textContent = l === 'fr' ? 'Anthracnose du Sorgho' : 'Sorghum Anthracnose'; }
+  if (pcCrop) { pcCrop.textContent = l === 'fr' ? 'Sorgho' : 'Sorghum'; }
+}
+
+function syncLogos() {
+  try {
+    var s = localStorage.getItem('elvira_logo');
+    if (s) document.querySelectorAll('.sync-logo').forEach(function(el) { el.src = s; el.style.display = 'block'; });
+  } catch(e) {}
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  setLang(L);
+  syncLogos();
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+  var obs = new IntersectionObserver(function(e) {
+    e.forEach(function(x) { if (x.isIntersecting) x.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.as').forEach(function(el) { obs.observe(el); });
+});
+</script>
+</body>
+</html>

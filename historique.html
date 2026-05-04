@@ -1,0 +1,348 @@
+<html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Historique — ELVIRA</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .site-banner{background:var(--teal-deeper);display:flex;flex-direction:column;align-items:center;padding:2.8rem 1rem 1.6rem;border-bottom:1px solid rgba(168,213,207,.1);position:relative}
+    .site-banner img{width:140px;height:140px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.08);padding:8px;border:3px solid rgba(168,213,207,.35);box-shadow:0 8px 40px rgba(27,122,110,.4),0 0 0 6px rgba(168,213,207,.08)}
+    .site-banner .sb-name{font-family:var(--font-d);font-size:1.7rem;font-weight:700;color:var(--white);letter-spacing:.08em;margin-top:.4rem}
+    .site-banner .sb-name span{color:var(--gold)}
+    .lang-sw{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.15rem;background:rgba(255,255,255,.07);border:1px solid rgba(168,213,207,.18);border-radius:50px;padding:.18rem .22rem}
+    .lbtn{font-family:var(--font-b);font-size:.73rem;font-weight:600;color:rgba(168,213,207,.5);padding:.22rem .58rem;border-radius:50px;cursor:pointer;transition:all .2s;letter-spacing:.04em;user-select:none}
+    .lbtn.on{background:var(--gold);color:var(--dark)}
+    .lbtn:hover:not(.on){color:var(--white)}
+  </style>
+</head>
+<body>
+
+<!-- Confirmation de suppression -->
+<div class="hist-confirm-overlay hidden" id="confirm-overlay">
+  <div class="hist-confirm-box">
+    <h3 id="confirm-title">Effacer tout l'historique ?</h3>
+    <p id="confirm-msg">Cette action est irréversible. Tous vos diagnostics seront supprimés.</p>
+    <div class="hist-confirm-actions">
+      <button class="btn btn-ghost" onclick="closeConfirm()" id="btn-cancel">Annuler</button>
+      <button class="btn btn-danger" id="btn-confirm-yes">Effacer</button>
+    </div>
+  </div>
+</div>
+
+<div class="site-banner">
+  <img src="E.png" alt="Logo ELVIRA" class="sync-logo"/>
+  <div class="sb-name"><span>E</span>LVIRA</div>
+  <div class="lang-sw">
+    <div class="lbtn on" id="lbtn-fr" onclick="setLang('fr')">FR</div>
+    <div class="lbtn" id="lbtn-en" onclick="setLang('en')">EN</div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="E.png" alt="Logo" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/>
+      <span class="logo-mark">E</span>LVIRA
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a></li>
+      <li><a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a></li>
+      <li><a href="historique.html" class="active" data-fr="Historique" data-en="History">Historique</a></li>
+      <li><a href="diagnostic.html" class="nav-cta" data-fr="Diagnostiquer" data-en="Diagnose">Diagnostiquer</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-in">
+    <div class="eyebrow" style="color:var(--teal-light)" data-fr="Journal des diagnostics" data-en="Diagnosis journal">Journal des diagnostics</div>
+    <h1 data-fr="Historique des diagnostics" data-en="Diagnosis History">Historique des diagnostics</h1>
+    <p data-fr="Retrouvez tous vos diagnostics enregistrés, filtrez par culture ou maladie, et exportez votre historique." data-en="Find all your saved diagnoses, filter by crop or disease, and export your history.">Retrouvez tous vos diagnostics enregistrés, filtrez par culture ou maladie, et exportez votre historique.</p>
+  </div>
+</div>
+
+<section class="hist-section">
+  <div class="container" style="max-width:900px;margin:0 auto">
+
+    <!-- Statistiques -->
+    <div class="hist-stats" id="hist-stats" style="display:none">
+      <div class="hist-stat">
+        <span class="hist-stat-num" id="stat-total">0</span>
+        <span class="hist-stat-lbl" data-fr="Diagnostics" data-en="Diagnoses">Diagnostics</span>
+      </div>
+      <div class="hist-stat-sep"></div>
+      <div class="hist-stat">
+        <span class="hist-stat-num" id="stat-cultures">0</span>
+        <span class="hist-stat-lbl" data-fr="Cultures" data-en="Crops">Cultures</span>
+      </div>
+      <div class="hist-stat-sep"></div>
+      <div class="hist-stat">
+        <span class="hist-stat-num" id="stat-recurrences">0</span>
+        <span class="hist-stat-lbl" data-fr="Récurrences" data-en="Recurrences">Récurrences</span>
+      </div>
+      <div class="hist-stat-sep"></div>
+      <div class="hist-stat">
+        <span class="hist-stat-num" id="stat-recent">—</span>
+        <span class="hist-stat-lbl" data-fr="Dernier diagnostic" data-en="Last diagnosis">Dernier diagnostic</span>
+      </div>
+    </div>
+
+    <!-- Barre d'outils -->
+    <div class="hist-toolbar" id="hist-toolbar" style="display:none">
+      <div class="hist-filters" id="hist-filters">
+        <button class="fbtn active" data-filter="all" data-fr="Tous" data-en="All">Tous</button>
+        <!-- filtres dynamiques injectés par JS -->
+      </div>
+      <div class="hist-actions">
+        <button class="btn btn-danger" onclick="confirmClear()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          <span data-fr="Effacer tout" data-en="Clear all">Effacer tout</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenu -->
+    <div id="hist-content"></div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="nav-logo"><img src="E.png" alt="" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/><span class="logo-mark">E</span>LVIRA</div>
+      <p data-fr="Expert Learning Vision for Integrated Remote Agriculture — Cameroun" data-en="Expert Learning Vision for Integrated Remote Agriculture — Cameroon">Expert Learning Vision for Integrated Remote Agriculture — Cameroun</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+      <a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a>
+      <a href="historique.html" data-fr="Historique" data-en="History">Historique</a>
+      <a href="diagnostic.html" data-fr="Diagnostic" data-en="Diagnosis">Diagnostic</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <img src="E.png" alt="Logo ELVIRA" class="f-logo-img sync-logo" onerror="this.style.display='none'"/>
+    <span class="f-logo-name">ELVIRA</span>
+  </div>
+</footer>
+<script src="elvira_db.js"></script>
+<script>
+/* ── Langue ── */
+var L = 'fr';
+try { L = localStorage.getItem('elvira_lang') || 'fr'; } catch(e) {}
+
+function setLang(l) {
+  L = l;
+  try { localStorage.setItem('elvira_lang', l); } catch(e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-fr]').forEach(function(el) {
+    var t = el.getAttribute('data-' + l);
+    if (t !== null) el.textContent = t;
+  });
+  document.getElementById('lbtn-fr').classList.toggle('on', l === 'fr');
+  document.getElementById('lbtn-en').classList.toggle('on', l === 'en');
+  renderPage();
+}
+
+function syncLogos() {
+  try {
+    var s = localStorage.getItem('elvira_logo');
+    document.querySelectorAll('.sync-logo').forEach(function(el) {
+      if (s) el.src = s;
+      el.style.display = 'block';
+    });
+  } catch(e) {}
+}
+
+/* ── Clé de stockage ── */
+var HIST_KEY = 'elvira_history';
+
+/* ── Charger l'historique ── */
+function loadHistory() {
+  try {
+    var raw = localStorage.getItem(HIST_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e) { return []; }
+}
+
+/* ── Sauvegarder ── */
+function saveHistory(arr) {
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+
+/* ── Supprimer une entrée ── */
+function deleteEntry(id) {
+  var arr = loadHistory().filter(function(e) { return e.id !== id; });
+  saveHistory(arr);
+  renderPage();
+}
+
+/* ── Détecter les récurrences ── */
+function detectRecurrences(arr) {
+  var counts = {};
+  arr.forEach(function(e) {
+    var key = e.crop + '::' + e.diseaseFr;
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  return counts;
+}
+
+/* ── Filtre actif ── */
+var activeFilter = 'all';
+
+/* ── Rendu principal ── */
+function renderPage() {
+  var all = loadHistory();
+  var statsEl = document.getElementById('hist-stats');
+  var toolbarEl = document.getElementById('hist-toolbar');
+  var content = document.getElementById('hist-content');
+
+  if (all.length === 0) {
+    statsEl.style.display = 'none';
+    toolbarEl.style.display = 'none';
+    content.innerHTML = emptyState();
+    return;
+  }
+
+  statsEl.style.display = 'flex';
+  toolbarEl.style.display = 'flex';
+
+  /* Stats */
+  var crops = [...new Set(all.map(function(e){ return e.crop; }))];
+  var rec = detectRecurrences(all);
+  var recCount = Object.values(rec).filter(function(v){ return v > 1; }).length;
+  document.getElementById('stat-total').textContent = all.length;
+  document.getElementById('stat-cultures').textContent = crops.length;
+  document.getElementById('stat-recurrences').textContent = recCount;
+  var latest = all[all.length - 1];
+  document.getElementById('stat-recent').textContent = latest
+    ? new Date(parseInt(latest.id, 10)).toLocaleDateString(L === 'fr' ? 'fr-FR' : 'en-GB', {day:'numeric',month:'short'})
+    : '—';
+
+  /* Boutons de filtre dynamiques */
+  var filtersBar = document.getElementById('hist-filters');
+  var allLabel = L === 'fr' ? 'Tous (' + all.length + ')' : 'All (' + all.length + ')';
+  var btns = '<button class="fbtn' + (activeFilter==='all'?' active':'') + '" data-filter="all">' + allLabel + '</button>';
+  crops.forEach(function(c) {
+    var cnt = all.filter(function(e){ return e.crop === c; }).length;
+    var lbl = (L === 'fr' ? (CROP_FR[c]||c) : (CROP_EN[c]||c)) + ' (' + cnt + ')';
+    btns += '<button class="fbtn' + (activeFilter===c?' active':'') + '" data-filter="' + c + '">' + lbl + '</button>';
+  });
+  filtersBar.innerHTML = btns;
+  filtersBar.querySelectorAll('.fbtn').forEach(function(b) {
+    b.addEventListener('click', function() {
+      activeFilter = b.getAttribute('data-filter');
+      renderPage();
+    });
+  });
+
+  /* Filtrer */
+  var filtered = activeFilter === 'all' ? all : all.filter(function(e){ return e.crop === activeFilter; });
+
+  /* Trier du plus récent */
+  filtered = filtered.slice().reverse();
+
+  if (filtered.length === 0) {
+    content.innerHTML = '<div class="no-result"><div class="no-result-title" data-fr="Aucun résultat" data-en="No results">' + (L==='fr'?'Aucun résultat':'No results') + '</div></div>';
+    return;
+  }
+
+  /* Récurrences pour affichage */
+  var recMap = detectRecurrences(all);
+
+  content.innerHTML = '<div class="hist-grid">' +
+    filtered.map(function(e) { return renderCard(e, recMap); }).join('') +
+    '</div>';
+}
+
+/* ── Rendu d'une carte ── */
+function renderCard(e, recMap) {
+  var name    = L === 'fr' ? e.diseaseFr : e.diseaseEn;
+  var cropNom = L === 'fr' ? (CROP_FR[e.crop]||e.crop) : (CROP_EN[e.crop]||e.crop);
+  var confLbl = e.confidence === 'high'
+    ? (L==='fr'?'Confiance élevée':'High confidence')
+    : e.confidence === 'mid'
+    ? (L==='fr'?'Confiance modérée':'Moderate confidence')
+    : (L==='fr'?'Confiance faible':'Low confidence');
+  var dateStr = new Date(parseInt(e.id, 10)).toLocaleDateString(L==='fr'?'fr-FR':'en-GB', {day:'numeric',month:'long',year:'numeric'});
+  var isRec   = recMap[e.crop + '::' + e.diseaseFr] > 1;
+  var recLbl  = L==='fr' ? 'Récurrence' : 'Recurrence';
+  var symLbl  = e.nSymptoms + ' ' + (L==='fr' ? 'symptôme'+(e.nSymptoms>1?'s':'') : 'symptom'+(e.nSymptoms>1?'s':''));
+  var delLbl  = L==='fr' ? 'Supprimer' : 'Delete';
+
+  return '<div class="hist-card" id="card-' + e.id + '">'
+    + '<div class="hist-card-inner">'
+    + '<div class="hist-card-accent ' + e.confidence + '"></div>'
+    + '<div class="hist-card-body">'
+    + '<div class="hist-card-top">'
+    + '<div>'
+    + '<div class="hist-disease">' + name + '</div>'
+    + '<div class="hist-agent">' + e.agent + '</div>'
+    + '</div>'
+    + '<div class="hist-pct-badge ' + e.confidence + '">' + e.pct + '%</div>'
+    + '</div>'
+    + '<div class="hist-meta">'
+    + '<span class="hist-tag">' + cropNom + '</span>'
+    + '<span class="hist-tag date">' + dateStr + '</span>'
+    + '<span class="hist-tag">' + symLbl + '</span>'
+    + '<span class="hist-tag" style="background:' + (e.confidence==='high'?'#E8F8F0;color:#1B8A5A;border-color:#A8DFC0':e.confidence==='mid'?'var(--gold-pale);color:var(--gold-dark);border-color:#F0CDA0':'var(--off-white);color:var(--gray);border-color:var(--border)') + '">' + confLbl + '</span>'
+    + (isRec ? '<span class="hist-tag recurrence">' + recLbl + '</span>' : '')
+    + '</div>'
+    + '</div>'
+    + '<button class="hist-delete-btn" onclick="deleteEntry(\'' + e.id + '\')">'
+    + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> ' + delLbl
+    + '</button>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ── État vide ── */
+function emptyState() {
+  var title  = L==='fr' ? 'Aucun diagnostic enregistré' : 'No saved diagnoses';
+  var msg    = L==='fr'
+    ? 'Vos prochains diagnostics seront automatiquement sauvegardés ici. Lancez votre premier diagnostic pour commencer.'
+    : 'Your next diagnoses will be automatically saved here. Start your first diagnosis to begin.';
+  var btn    = L==='fr' ? 'Lancer un diagnostic' : 'Start a diagnosis';
+  return '<div class="hist-empty">'
+    + '<div class="hist-empty-icon">class="hist-empty-icon"><#x1F4CB;</div>'
+    + '<h3>' + title + '</h3>'
+    + '<p>' + msg + '</p>'
+    + '<a href="diagnostic.html" class="btn btn-teal" style="margin-top:1.2rem">' + btn
+    + ' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>'
+    + '</div>';
+}
+
+/* ── Confirmation suppression totale ── */
+function confirmClear() {
+  document.getElementById('confirm-overlay').classList.remove('hidden');
+  document.getElementById('confirm-title').textContent = L==='fr' ? 'Effacer tout l\'historique ?' : 'Clear all history?';
+  document.getElementById('confirm-msg').textContent   = L==='fr' ? 'Cette action est irréversible. Tous vos diagnostics seront supprimés.' : 'This action cannot be undone. All your diagnoses will be deleted.';
+  document.getElementById('btn-cancel').textContent    = L==='fr' ? 'Annuler' : 'Cancel';
+  document.getElementById('btn-confirm-yes').textContent = L==='fr' ? 'Effacer tout' : 'Clear all';
+  document.getElementById('btn-confirm-yes').onclick   = function() { clearAll(); closeConfirm(); };
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-overlay').classList.add('hidden');
+}
+
+function clearAll() {
+  saveHistory([]);
+  activeFilter = 'all';
+  renderPage();
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', function() {
+  setLang(L);
+  syncLogos();
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+  renderPage();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnostic — ELVIRA</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .site-banner{background:var(--teal-deeper);display:flex;flex-direction:column;align-items:center;padding:2.8rem 1rem 1.6rem;border-bottom:1px solid rgba(168,213,207,.1);position:relative}
+    .site-banner img{width:140px;height:140px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.08);padding:8px;border:3px solid rgba(168,213,207,.35);box-shadow:0 8px 40px rgba(27,122,110,.4),0 0 0 6px rgba(168,213,207,.08);}
+    .site-banner .sb-name{font-family:var(--font-d);font-size:1.7rem;font-weight:700;color:var(--white);letter-spacing:.08em;margin-top:.4rem}
+    .site-banner .sb-name span{color:var(--gold)}
+    .lang-sw{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.15rem;background:rgba(255,255,255,.07);border:1px solid rgba(168,213,207,.18);border-radius:50px;padding:.18rem .22rem}
+    .lbtn{font-family:var(--font-b);font-size:.73rem;font-weight:600;color:rgba(168,213,207,.5);padding:.22rem .58rem;border-radius:50px;cursor:pointer;transition:all .2s;letter-spacing:.04em;user-select:none}
+    .lbtn.on{background:var(--gold);color:var(--dark)}
+    .lbtn:hover:not(.on){color:var(--white)}
+  </style>
+</head>
+<body>
+<div class="site-banner">
+  <img src="E.png" alt="Logo ELVIRA" class="sync-logo"/>
+  <div class="sb-name"><span>E</span>LVIRA</div>
+  <div class="lang-sw">
+    <div class="lbtn on" id="lbtn-fr" onclick="setLang('fr')">FR</div>
+    <div class="lbtn" id="lbtn-en" onclick="setLang('en')">EN</div>
+  </div>
+</div>
+<nav class="navbar"><div class="nav-inner"><a href="index.html" class="nav-logo"><img src="E.png" alt="Logo" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/>
+<span class="logo-mark">E</span>LVIRA</a><ul class="nav-links" id="nav-links"><li><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a></li><li><a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a></li><li><a href="historique.html" data-fr="Historique" data-en="History">Historique</a></li><li><a href="diagnostic.html" class="nav-cta active" data-fr="Diagnostiquer" data-en="Diagnose">Diagnostiquer</a></li></ul><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></nav>
+<div class="page-hero"><div class="page-hero-in">
+  <div class="eyebrow" style="color:var(--teal-light)" data-fr="Outil de diagnostic" data-en="Diagnosis tool">Outil de diagnostic</div>
+  <h1 data-fr="Diagnostic des maladies" data-en="Plant disease diagnosis">Diagnostic des maladies</h1>
+  <p data-fr="Sélectionnez votre culture et indiquez les symptômes pour identifier la maladie la plus probable." data-en="Select your crop and indicate symptoms to identify the most likely disease.">Sélectionnez votre culture et indiquez les symptômes.</p>
+</div></div>
+<section class="diag-section"><div class="diag-layout">
+<aside class="diag-aside">
+  <div class="d-step active" data-step="1"><div class="d-dot" id="dot1">1</div><span data-fr="Choisir la culture" data-en="Choose crop">Choisir la culture</span></div>
+  <div class="d-step" data-step="2"><div class="d-dot" id="dot2">2</div><span data-fr="Symptômes feuilles" data-en="Leaf symptoms">Symptômes feuilles</span></div>
+  <div class="d-step" data-step="3"><div class="d-dot" id="dot3">3</div><span data-fr="Tiges et grains" data-en="Stalks and grains">Tiges et grains</span></div>
+  <div class="d-step" data-step="4"><div class="d-dot" id="dot4">4</div><span data-fr="État général" data-en="General state">État général</span></div>
+  <div class="d-tip"><div class="d-tip-lbl" data-fr="Conseil" data-en="Tip">Conseil</div><p data-fr="Cochez tous les symptômes visibles. Plus vous êtes précis, plus fiable sera le diagnostic." data-en="Check all visible symptoms. The more precise, the more reliable the diagnosis.">Cochez tous les symptômes visibles.</p></div>
+</aside>
+<div class="form-card">
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:25%"></div></div>
+  <div class="form-step active" id="step-1">
+    <h2 data-fr="Quelle est votre culture ?" data-en="What is your crop?">Quelle est votre culture ?</h2>
+    <p class="step-desc" data-fr="Sélectionnez la culture affectée parmi les 13 cultures du Cameroun." data-en="Tap the affected crop from Far North crops.">Appuyez sur la plante affectée.</p>
+    <div class="crop-grid" id="crop-grid"><div class="crop-opt" data-crop="sorgho"><span class="cn" data-fr="Sorgho" data-en="Sorghum">Sorgho</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="10 maladies" data-en="10 diseases">10 maladies</span></div><div class="crop-opt" data-crop="mil"><span class="cn" data-fr="Mil" data-en="Millet">Mil</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="9 maladies" data-en="9 diseases">9 maladies</span></div><div class="crop-opt" data-crop="niebe"><span class="cn" data-fr="Niébé" data-en="Cowpea">Niébé</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="5 maladies" data-en="5 diseases">5 maladies</span></div><div class="crop-opt" data-crop="arachide"><span class="cn" data-fr="Arachide" data-en="Groundnut">Arachide</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="10 maladies" data-en="10 diseases">10 maladies</span></div><div class="crop-opt" data-crop="coton"><span class="cn" data-fr="Coton" data-en="Cotton">Coton</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="8 maladies" data-en="8 diseases">8 maladies</span></div><div class="crop-opt" data-crop="oignon"><span class="cn" data-fr="Oignon" data-en="Onion">Oignon</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="4 maladies" data-en="4 diseases">4 maladies</span></div><div class="crop-opt" data-crop="sesame"><span class="cn" data-fr="Sésame" data-en="Sesame">Sésame</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="3 maladies" data-en="3 diseases">3 maladies</span></div><div class="crop-opt" data-crop="mais"><span class="cn" data-fr="Maïs" data-en="Maize">Maïs</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="9 maladies" data-en="9 diseases">9 maladies</span></div><div class="crop-opt" data-crop="tomate"><span class="cn" data-fr="Tomate" data-en="Tomato">Tomate</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="6 maladies" data-en="6 diseases">6 maladies</span></div><div class="crop-opt" data-crop="piment"><span class="cn" data-fr="Piment" data-en="Pepper">Piment</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="5 maladies" data-en="5 diseases">5 maladies</span></div><div class="crop-opt" data-crop="banane"><span class="cn" data-fr="Banane Plantain" data-en="Plantain Banana">Banane Plantain</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="5 maladies" data-en="5 diseases">5 maladies</span></div><div class="crop-opt" data-crop="patate_douce"><span class="cn" data-fr="Patate Douce" data-en="Sweet Potato">Patate Douce</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="5 maladies" data-en="5 diseases">5 maladies</span></div><div class="crop-opt" data-crop="riz"><span class="cn" data-fr="Riz" data-en="Rice">Riz</span><span style="font-size:.7rem;color:var(--gray-light);margin-top:.15rem;display:block" data-fr="4 maladies" data-en="4 diseases">4 maladies</span></div></div>
+    <div class="form-nav"><span></span><button class="btn btn-teal" id="btn-next1" disabled onclick="nextStep(1)"><span data-fr="Suivant" data-en="Next">Suivant</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="form-step" id="step-2">
+    <h2 data-fr="Symptômes des feuilles" data-en="Leaf symptoms">Symptômes des feuilles</h2>
+    <p class="step-desc" data-fr="Appuyez sur chaque symptôme visible sur les feuilles." data-en="Tap each symptom visible on leaves.">Appuyez sur chaque symptôme visible.</p>
+    <div class="sym-group"><div class="sym-gtitle" data-fr="Couleur et aspect" data-en="Colour and appearance">Couleur et aspect</div><div class="sym-grid"><div class="sym-item" data-val="jaunissement"><input type="checkbox"/><span data-fr="Jaunissement (chlorose)" data-en="Yellowing (chlorosis)">Jaunissement (chlorose)</span></div><div class="sym-item" data-val="brunissement"><input type="checkbox"/><span data-fr="Brunissement des feuilles" data-en="Browning of leaves">Brunissement des feuilles</span></div><div class="sym-item" data-val="taches_blanches"><input type="checkbox"/><span data-fr="Taches blanches poudreuses" data-en="White powdery spots">Taches blanches poudreuses</span></div><div class="sym-item" data-val="taches_brunes"><input type="checkbox"/><span data-fr="Taches brunes circulaires" data-en="Circular brown spots">Taches brunes circulaires</span></div><div class="sym-item" data-val="taches_violettes"><input type="checkbox"/><span data-fr="Taches violettes / pourpres" data-en="Purple / violet spots">Taches violettes / pourpres</span></div><div class="sym-item" data-val="mosaique"><input type="checkbox"/><span data-fr="Mosaïque (bigarrure)" data-en="Mosaic (leaf mottle)">Mosaïque (bigarrure)</span></div><div class="sym-item" data-val="pustules_orangees"><input type="checkbox"/><span data-fr="Pustules orangées (rouille)" data-en="Orange pustules (rust)">Pustules orangées (rouille)</span></div><div class="sym-item" data-val="stries_sombres"><input type="checkbox"/><span data-fr="Stries ou rayures sombres" data-en="Dark streaks or stripes">Stries ou rayures sombres</span></div><div class="sym-item" data-val="taches_rouilles"><input type="checkbox"/><span data-fr="Taches brun-rouille sous feuille" data-en="Rust-brown spots under leaf">Taches brun-rouille sous feuille</span></div></div></div>
+    <div class="sym-group"><div class="sym-gtitle" data-fr="Déformations et lésions" data-en="Deformations and lesions">Déformations et lésions</div><div class="sym-grid"><div class="sym-item" data-val="fletrissement"><input type="checkbox"/><span data-fr="Flétrissement des feuilles" data-en="Leaf wilting">Flétrissement des feuilles</span></div><div class="sym-item" data-val="enroulement"><input type="checkbox"/><span data-fr="Enroulement des feuilles" data-en="Leaf curling">Enroulement des feuilles</span></div><div class="sym-item" data-val="lesions_angulaires"><input type="checkbox"/><span data-fr="Lésions angulaires" data-en="Angular lesions">Lésions angulaires</span></div><div class="sym-item" data-val="necrose"><input type="checkbox"/><span data-fr="Nécroses (zones mortes)" data-en="Necrosis (dead zones)">Nécroses (zones mortes)</span></div><div class="sym-item" data-val="defoliation"><input type="checkbox"/><span data-fr="Chute prématurée des feuilles" data-en="Premature leaf drop">Chute prématurée des feuilles</span></div><div class="sym-item" data-val="duvet_blanc"><input type="checkbox"/><span data-fr="Duvet blanc sous les feuilles" data-en="White downy growth under leaves">Duvet blanc sous les feuilles</span></div><div class="sym-item" data-val="taches_acanthes"><input type="checkbox"/><span data-fr="Taches nécrotiques irrégulières" data-en="Irregular necrotic spots">Taches nécrotiques irrégulières</span></div></div></div>
+    <div class="form-nav"><button class="btn btn-ghost" onclick="prevStep(2)" data-fr="← Retour" data-en="← Back">← Retour</button><button class="btn btn-teal" onclick="nextStep(2)"><span data-fr="Suivant" data-en="Next">Suivant</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="form-step" id="step-3">
+    <h2 data-fr="Tiges, racines et grains" data-en="Stalks, roots and grains">Tiges, racines et grains</h2>
+    <p class="step-desc" data-fr="Appuyez sur chaque symptôme visible sur les tiges, racines ou grains." data-en="Tap each symptom visible on stalks, roots or grains.">Appuyez sur chaque symptôme visible.</p>
+    <div class="sym-group"><div class="sym-gtitle" data-fr="Tiges et rameaux" data-en="Stalks and branches">Tiges et rameaux</div><div class="sym-grid"><div class="sym-item" data-val="chancres"><input type="checkbox"/><span data-fr="Chancres sur les tiges" data-en="Cankers on stalks">Chancres sur les tiges</span></div><div class="sym-item" data-val="decoloration_tige"><input type="checkbox"/><span data-fr="Décoloration interne de la tige" data-en="Internal stalk discolouration">Décoloration interne de la tige</span></div><div class="sym-item" data-val="etranglement"><input type="checkbox"/><span data-fr="Étranglement à la base" data-en="Strangulation at base">Étranglement à la base</span></div><div class="sym-item" data-val="suintement"><input type="checkbox"/><span data-fr="Suintement / gomme / miellat" data-en="Exudate / gum / honeydew">Suintement / gomme / miellat</span></div><div class="sym-item" data-val="fragilite"><input type="checkbox"/><span data-fr="Fragilité / cassure facile" data-en="Fragility / easy breakage">Fragilité / cassure facile</span></div><div class="sym-item" data-val="pourriture_molle"><input type="checkbox"/><span data-fr="Pourriture molle" data-en="Soft rot">Pourriture molle</span></div><div class="sym-item" data-val="exsudat_mielat"><input type="checkbox"/><span data-fr="Exsudat sucré visible (ergot)" data-en="Visible sweet exudate (ergot)">Exsudat sucré visible (ergot)</span></div><div class="sym-item" data-val="pourriture_collet"><input type="checkbox"/><span data-fr="Pourriture noire au collet" data-en="Black rot at collar">Pourriture noire au collet</span></div></div></div>
+    <div class="sym-group"><div class="sym-gtitle" data-fr="Grains et fruits" data-en="Grains and fruits">Grains et fruits</div><div class="sym-grid"><div class="sym-item" data-val="moisissure_grain"><input type="checkbox"/><span data-fr="Moisissure sur grains" data-en="Mould on grains">Moisissure sur grains</span></div><div class="sym-item" data-val="moisissure_rose"><input type="checkbox"/><span data-fr="Moisissure rose-saumon sur épi" data-en="Salmon-pink mould on head">Moisissure rose-saumon sur épi</span></div><div class="sym-item" data-val="grain_noir"><input type="checkbox"/><span data-fr="Grains noirs / masses poudreuses" data-en="Black grains / powdery masses">Grains noirs / masses poudreuses</span></div><div class="sym-item" data-val="grain_ride"><input type="checkbox"/><span data-fr="Grains ridés / ratatinés" data-en="Shrivelled grains">Grains ridés / ratatinés</span></div><div class="sym-item" data-val="chute_prematuree"><input type="checkbox"/><span data-fr="Chute prématurée des grains" data-en="Premature grain drop">Chute prématurée des grains</span></div><div class="sym-item" data-val="pourriture_fruit"><input type="checkbox"/><span data-fr="Pourriture du fruit / boll / gousse" data-en="Fruit / boll / pod rot">Pourriture du fruit / boll / gousse</span></div></div></div>
+    <div class="form-nav"><button class="btn btn-ghost" onclick="prevStep(3)" data-fr="← Retour" data-en="← Back">← Retour</button><button class="btn btn-teal" onclick="nextStep(3)"><span data-fr="Suivant" data-en="Next">Suivant</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="form-step" id="step-4">
+    <h2 data-fr="État général de la plante" data-en="General plant state">État général de la plante</h2>
+    <p class="step-desc" data-fr="Appuyez sur chaque symptôme décrivant l'état général." data-en="Tap each symptom describing the general state.">Appuyez sur chaque symptôme décrivant l'état général.</p>
+    <div class="sym-group"><div class="sym-gtitle" data-fr="Plante entière" data-en="Whole plant">Plante entière</div><div class="sym-grid"><div class="sym-item" data-val="fletrissement_total"><input type="checkbox"/><span data-fr="Flétrissement soudain total" data-en="Sudden total wilting">Flétrissement soudain total</span></div><div class="sym-item" data-val="nanisme"><input type="checkbox"/><span data-fr="Nanisme / retard de croissance" data-en="Stunting / growth delay">Nanisme / retard de croissance</span></div><div class="sym-item" data-val="chlorose_generalisee"><input type="checkbox"/><span data-fr="Chlorose généralisée" data-en="Generalised chlorosis">Chlorose généralisée</span></div><div class="sym-item" data-val="mort_plante"><input type="checkbox"/><span data-fr="Mort soudaine de la plante" data-en="Sudden plant death">Mort soudaine de la plante</span></div><div class="sym-item" data-val="epi_deformi"><input type="checkbox"/><span data-fr="Épi / inflorescence déformé" data-en="Deformed head / inflorescence">Épi / inflorescence déformé</span></div><div class="sym-item" data-val="croissance_inegale"><input type="checkbox"/><span data-fr="Croissance inégale sur parcelle" data-en="Uneven growth on plot">Croissance inégale sur parcelle</span></div></div></div>
+    <div class="sym-group"><div class="sym-gtitle" data-fr="Contexte observé" data-en="Observed context">Contexte observé</div><div class="sym-grid"><div class="sym-item" data-val="malgre_irrigation"><input type="checkbox"/><span data-fr="Sèche malgré l'irrigation" data-en="Dries despite irrigation">Sèche malgré l'irrigation</span></div><div class="sym-item" data-val="propagation_rapide"><input type="checkbox"/><span data-fr="Propagation rapide entre plants" data-en="Rapid spread between plants">Propagation rapide entre plants</span></div><div class="sym-item" data-val="touche_tous_ages"><input type="checkbox"/><span data-fr="Touche jeunes ET vieux plants" data-en="Affects young AND old plants">Touche jeunes ET vieux plants</span></div></div></div>
+    <div class="form-nav"><button class="btn btn-ghost" onclick="prevStep(4)" data-fr="← Retour" data-en="← Back">← Retour</button><button class="btn btn-primary" onclick="submitDiagnosis()" data-fr="Analyser maintenant" data-en="Analyse now">Analyser maintenant</button></div>
+  </div>
+</div>
+</div></section>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><div class="nav-logo"><img src="E.png" alt="" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/><span class="logo-mark">E</span>LVIRA</div><p data-fr="Expert Learning Vision for Integrated Remote Agriculture — Cameroun" data-en="Expert Learning Vision for Integrated Remote Agriculture — Cameroon">Expert Learning Vision for Integrated Remote Agriculture — Cameroun</p></div><div class="footer-links"><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a><a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a><a href="historique.html" data-fr="Historique" data-en="History">Historique</a><a href="diagnostic.html" data-fr="Diagnostic" data-en="Diagnosis">Diagnostic</a></div></div><div class="footer-bottom"><img src="E.png" alt="Logo ELVIRA" class="f-logo-img sync-logo" onerror="this.style.display='none'"/><span class="f-logo-name">ELVIRA</span></div></footer>
+<script src="elvira_db.js"></script>
+<script>
+
+var L = 'fr';
+try { L = localStorage.getItem('elvira_lang') || 'fr'; } catch(e) {}
+
+function setLang(l) {
+  L = l;
+  try { localStorage.setItem('elvira_lang', l); } catch(e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-fr]').forEach(function(el) {
+    var t = el.getAttribute('data-' + l);
+    if (t !== null) el.textContent = t;
+  });
+  document.getElementById('lbtn-fr').classList.toggle('on', l === 'fr');
+  document.getElementById('lbtn-en').classList.toggle('on', l === 'en');
+  if (typeof onLangChange === 'function') onLangChange(l);
+}
+
+function syncLogos() {
+  try {
+    var s = localStorage.getItem('elvira_logo');
+    document.querySelectorAll('.sync-logo').forEach(function(el) {
+      if (s) el.src = s;
+      el.style.display = 'block';
+    });
+  } catch(e) {}
+}
+
+var selectedCrop = null;
+document.getElementById('crop-grid').addEventListener('click', function(e) {
+  var card = e.target.closest('.crop-opt'); if (!card) return;
+  document.querySelectorAll('.crop-opt').forEach(function(c){c.classList.remove('selected');});
+  card.classList.add('selected');
+  selectedCrop = card.getAttribute('data-crop');
+  document.getElementById('btn-next1').disabled = false;
+});
+document.querySelectorAll('.sym-item').forEach(function(item) {
+  item.addEventListener('click', function() { var cb=item.querySelector('input[type=checkbox]'); cb.checked=!cb.checked; item.classList.toggle('checked',cb.checked); });
+});
+function nextStep(from) { if(from===1&&!selectedCrop){alert(L==='fr'?'Veuillez sélectionner une culture.':'Please select a crop.');return;} goToStep(from+1); }
+function prevStep(from) { goToStep(from-1); }
+function goToStep(n) {
+  document.querySelectorAll('.form-step').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('step-'+n).classList.add('active');
+  document.querySelectorAll('.d-step').forEach(function(s){ var sn=parseInt(s.getAttribute('data-step')); s.classList.remove('active','done'); if(sn===n)s.classList.add('active'); else if(sn<n){s.classList.add('done');s.querySelector('.d-dot').textContent='';} });
+  document.getElementById('prog').style.width={1:25,2:50,3:75,4:90}[n]+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function getSymptomes() { var r=[]; document.querySelectorAll('.sym-item input:checked').forEach(function(cb){r.push(cb.closest('.sym-item').getAttribute('data-val'));}); return r; }
+function submitDiagnosis() {
+  if(!selectedCrop){alert(L==='fr'?'Veuillez sélectionner une culture.':'Please select a crop.');goToStep(1);return;}
+  var syms=getSymptomes();
+  if(!syms.length){alert(L==='fr'?'Veuillez cocher au moins un symptôme.':'Please check at least one symptom.');return;}
+  window.location.href='resultats.html?crop='+selectedCrop+'&symptoms='+syms.join(',');
+}
+document.addEventListener('DOMContentLoaded', function() {
+  setLang(L); syncLogos();
+  document.getElementById('hamburger').addEventListener('click',function(){document.getElementById('nav-links').classList.toggle('open');});
+  var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.1});
+  document.querySelectorAll('.as').forEach(function(el){obs.observe(el);});
+  var p=new URLSearchParams(window.location.search);
+  if(p.get('culture')){var c=document.querySelector('[data-crop="'+p.get('culture')+'"]');if(c){c.classList.add('selected');selectedCrop=p.get('culture');document.getElementById('btn-next1').disabled=false;}}
+});
+</script>
+</body>
+</html>

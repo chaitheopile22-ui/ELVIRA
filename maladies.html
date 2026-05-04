@@ -1,0 +1,204 @@
+<html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maladies — ELVIRA</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .site-banner{background:var(--teal-deeper);display:flex;flex-direction:column;align-items:center;padding:2.8rem 1rem 1.6rem;border-bottom:1px solid rgba(168,213,207,.1);position:relative}
+    .site-banner img{width:140px;height:140px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.08);padding:8px;border:3px solid rgba(168,213,207,.35);box-shadow:0 8px 40px rgba(27,122,110,.4),0 0 0 6px rgba(168,213,207,.08);}
+    .site-banner .sb-name{font-family:var(--font-d);font-size:1.7rem;font-weight:700;color:var(--white);letter-spacing:.08em;margin-top:.4rem}
+    .site-banner .sb-name span{color:var(--gold)}
+    .lang-sw{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.15rem;background:rgba(255,255,255,.07);border:1px solid rgba(168,213,207,.18);border-radius:50px;padding:.18rem .22rem}
+    .lbtn{font-family:var(--font-b);font-size:.73rem;font-weight:600;color:rgba(168,213,207,.5);padding:.22rem .58rem;border-radius:50px;cursor:pointer;transition:all .2s;letter-spacing:.04em;user-select:none}
+    .lbtn.on{background:var(--gold);color:var(--dark)}
+    .lbtn:hover:not(.on){color:var(--white)}
+
+    /* ── Enrichissement maladies ── */
+    .mc-extra{margin:.8rem 0;display:flex;flex-direction:column;gap:.55rem}
+    .mc-section{background:var(--off-white);border-radius:8px;padding:.65rem .8rem;border-left:3px solid var(--border)}
+    .mc-section.conse{border-left-color:#C0392B}
+    .mc-section.trait{border-left-color:#1B7A6E}
+    .mc-section.prev{border-left-color:#27AE60}
+    .mc-sec-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);margin-bottom:.35rem}
+    .mc-section ul{list-style:disc;padding-left:1rem;margin:0}
+    .mc-section li{font-size:.79rem;color:var(--dark);line-height:1.45;margin-bottom:.18rem}
+    .mc-solution{background:linear-gradient(135deg,#EAF5F3,#F5FAF9);border:1.5px solid var(--teal-light);border-radius:8px;padding:.6rem .8rem;font-size:.81rem;color:var(--dark);line-height:1.55}
+    .mc-solution strong{color:var(--teal)}
+    .mc-agro{background:var(--teal-deeper);border-radius:8px;padding:.7rem .85rem;margin:.5rem 0;display:flex;flex-direction:column;gap:.35rem}
+    .mc-agro-row{display:flex;flex-direction:column;gap:.08rem}
+    .mc-agro-lbl{font-size:.65rem;font-weight:700;color:rgba(168,213,207,.6);text-transform:uppercase;letter-spacing:.05em}
+    .mc-agro-row span:last-child{font-size:.78rem;color:var(--white);line-height:1.4}
+
+    /* ── Produits organiques ── */
+    .org-section{background:linear-gradient(135deg,#0d4a3a,#1B7A6E);padding:3rem 1rem;margin-top:0}
+    .org-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;margin-top:1.8rem}
+    .org-card{background:rgba(255,255,255,.07);border:1px solid rgba(168,213,207,.18);border-radius:12px;padding:1.1rem 1.2rem}
+    .org-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.6rem;gap:.5rem}
+    .org-card-name{font-size:.92rem;font-weight:700;color:var(--white);line-height:1.3}
+    .org-badge{font-size:.62rem;font-weight:700;background:var(--gold);color:var(--dark);border-radius:50px;padding:.18rem .55rem;white-space:nowrap;flex-shrink:0}
+    .org-targets{font-size:.76rem;color:rgba(168,213,207,.8);margin-bottom:.5rem}
+    .org-dose{font-size:.72rem;color:rgba(168,213,207,.6);font-style:italic;margin-bottom:.5rem}
+    .org-desc{font-size:.78rem;color:rgba(255,255,255,.75);line-height:1.5}
+  </style>
+</head>
+<body>
+<div class="site-banner">
+  <img src="E.png" alt="Logo ELVIRA" class="sync-logo"/>
+  <div class="sb-name"><span>E</span>LVIRA</div>
+  <div class="lang-sw">
+    <div class="lbtn on" id="lbtn-fr" onclick="setLang('fr')">FR</div>
+    <div class="lbtn" id="lbtn-en" onclick="setLang('en')">EN</div>
+  </div>
+</div>
+<nav class="navbar"><div class="nav-inner"><a href="index.html" class="nav-logo"><img src="E.png" alt="Logo" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/><span class="logo-mark">E</span>LVIRA</a><ul class="nav-links" id="nav-links"><li><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a></li><li><a href="maladies.html" class="active" data-fr="Maladies" data-en="Diseases">Maladies</a></li><li><a href="historique.html" data-fr="Historique" data-en="History">Historique</a></li><li><a href="diagnostic.html" class="nav-cta" data-fr="Diagnostiquer" data-en="Diagnose">Diagnostiquer</a></li></ul><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></nav>
+<div class="page-hero"><div class="page-hero-in">
+  <div class="eyebrow" style="color:var(--teal-light)" data-fr="Base de données scientifique" data-en="Scientific database">Base de données scientifique</div>
+  <h1 data-fr="83 Maladies du Cameroun" data-en="83 Diseases — Cameroon">83 Maladies du Cameroun</h1>
+  <p data-fr="38 maladies documentées — Sources : ICRISAT, IRAD, FAO" data-en="38 documented diseases — Sources: ICRISAT, IRAD, FAO">38 maladies documentées — Sources : ICRISAT, IRAD, FAO</p>
+</div></div>
+<section class="mal-section"><div class="container">
+  <div class="filter-bar" id="filter-bar">
+    <button class="fbtn active" data-filter="all" data-fr="Toutes (83)" data-en="All (83)">Toutes (83)</button>
+    <button class="fbtn" data-filter="sorgho" data-fr="Sorgho (10)" data-en="Sorghum (10)">Sorgho (10)</button>
+    <button class="fbtn" data-filter="mil" data-fr="Mil (9)" data-en="Millet (9)">Mil (9)</button>
+    <button class="fbtn" data-filter="niebe" data-fr="Niébé (5)" data-en="Cowpea (5)">Niébé (5)</button>
+    <button class="fbtn" data-filter="arachide" data-fr="Arachide (10)" data-en="Groundnut (10)">Arachide (10)</button>
+    <button class="fbtn" data-filter="coton" data-fr="Coton (8)" data-en="Cotton (8)">Coton (8)</button>
+    <button class="fbtn" data-filter="oignon" data-fr="Oignon (4)" data-en="Onion (4)">Oignon (4)</button>
+    <button class="fbtn" data-filter="sesame" data-fr="Sésame (3)" data-en="Sesame (3)">Sésame (3)</button>
+    <button class="fbtn" data-filter="mais" data-fr="Maïs (9)" data-en="Maize (9)">Maïs (9)</button>
+    <button class="fbtn" data-filter="tomate" data-fr="Tomate (6)" data-en="Tomato (6)">Tomate (6)</button>
+    <button class="fbtn" data-filter="piment" data-fr="Piment (5)" data-en="Pepper (5)">Piment (5)</button>
+    <button class="fbtn" data-filter="banane" data-fr="Banane Plantain (5)" data-en="Plantain Banana (5)">Banane Plantain (5)</button>
+    <button class="fbtn" data-filter="patate_douce" data-fr="Patate Douce (5)" data-en="Sweet Potato (5)">Patate Douce (5)</button>
+    <button class="fbtn" data-filter="riz" data-fr="Riz (4)" data-en="Rice (4)">Riz (4)</button>
+  </div>
+  <div class="mal-grid" id="mal-grid"></div>
+</div></section>
+<section class="org-section">
+  <div class="container">
+    <div class="eyebrow" style="color:var(--gold)" data-fr="Agriculture durable" data-en="Sustainable farming">Agriculture durable</div>
+    <h2 class="sec-title" style="color:var(--white)" data-fr="Produits Organiques & Pratiques Biologiques" data-en="Organic Products & Biological Practices">Produits Organiques & Pratiques Biologiques</h2>
+    <p style="color:rgba(168,213,207,.75);max-width:600px;font-size:.9rem;margin-bottom:0" data-fr="Alternatives naturelles et pratiques agronomiques durables recommandées pour l'Extrême-Nord Cameroun." data-en="Natural alternatives and sustainable agronomic practices recommended for the Far North of Cameroon.">Alternatives naturelles et pratiques agronomiques durables recommandées pour l'Extrême-Nord Cameroun.</p>
+    <div class="org-grid" id="org-grid"></div>
+  </div>
+</section>
+<section class="section quote-s" style="padding:3.8rem 2rem"><div class="container" style="text-align:center">
+  <h2 style="font-family:var(--font-d);font-size:1.95rem;color:var(--white);margin-bottom:.9rem;font-weight:700" data-fr="Prêt à diagnostiquer ?" data-en="Ready to diagnose?">Prêt à diagnostiquer ?</h2>
+  <p style="color:rgba(168,213,207,.68);margin-bottom:1.8rem;max-width:420px;margin-left:auto;margin-right:auto;font-size:.94rem" data-fr="Entrez les symptômes et obtenez la maladie la plus probable en quelques secondes." data-en="Enter symptoms and get the most likely disease in seconds.">Entrez les symptômes et obtenez la maladie la plus probable en quelques secondes.</p>
+  <a href="diagnostic.html" class="btn btn-primary"><span data-fr="Lancer un diagnostic" data-en="Start a diagnosis">Lancer un diagnostic</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div></section>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><div class="nav-logo"><img src="E.png" alt="" class="nav-logo-img sync-logo" onerror="this.style.display='none'"/><span class="logo-mark">E</span>LVIRA</div><p data-fr="Expert Learning Vision for Integrated Remote Agriculture — Cameroun" data-en="Expert Learning Vision for Integrated Remote Agriculture — Cameroon">Expert Learning Vision for Integrated Remote Agriculture — Cameroun</p></div><div class="footer-links"><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a><a href="maladies.html" data-fr="Maladies" data-en="Diseases">Maladies</a><a href="historique.html" data-fr="Historique" data-en="History">Historique</a><a href="diagnostic.html" data-fr="Diagnostic" data-en="Diagnosis">Diagnostic</a></div></div><div class="footer-bottom"><img src="E.png" alt="Logo ELVIRA" class="f-logo-img sync-logo" onerror="this.style.display='none'"/><span class="f-logo-name">ELVIRA</span></div></footer>
+<script src="elvira_db.js"></script>
+<script>
+
+var L = 'fr';
+try { L = localStorage.getItem('elvira_lang') || 'fr'; } catch(e) {}
+
+function setLang(l) {
+  L = l;
+  try { localStorage.setItem('elvira_lang', l); } catch(e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-fr]').forEach(function(el) {
+    var t = el.getAttribute('data-' + l);
+    if (t !== null) el.textContent = t;
+  });
+  document.getElementById('lbtn-fr').classList.toggle('on', l === 'fr');
+  document.getElementById('lbtn-en').classList.toggle('on', l === 'en');
+  if (typeof onLangChange === 'function') onLangChange(l);
+}
+
+function syncLogos() {
+  try {
+    var s = localStorage.getItem('elvira_logo');
+    document.querySelectorAll('.sync-logo').forEach(function(el) {
+      if (s) el.src = s;
+      el.style.display = 'block';
+    });
+  } catch(e) {}
+}
+
+var COLORS = {"sorgho":"1B7A6E","mil":"1B7A6E","niebe":"1B7A6E","arachide":"1B7A6E","coton":"1B7A6E","oignon":"1B7A6E","sesame":"1B7A6E","mais":"1B7A6E","tomate":"1B7A6E","piment":"1B7A6E","banane":"1B7A6E","patate_douce":"1B7A6E","riz":"1B7A6E"};
+function renderCards(filter) {
+  var all = [];
+  Object.keys(ELVIRA_DB).forEach(function(crop) { ELVIRA_DB[crop].forEach(function(d) { all.push({crop:crop,d:d}); }); });
+  var list = filter==="all" ? all : all.filter(function(x){return x.crop===filter;});
+  document.getElementById("mal-grid").innerHTML = list.map(function(x,i) {
+    var crop=x.crop,d=x.d,l=L;
+    var name=l==="fr"?d.fr:d.en;
+    var cropNom=l==="fr"?CROP_FR[crop]:CROP_EN[crop];
+    var desc=l==="fr"?d.descFr:d.descEn;
+    var adv=l==="fr"?d.advFr:d.advEn;
+    var pct=Math.round(d.prevalence*100);
+
+    /* Données enrichies */
+    var extra = (typeof ELVIRA_DISEASE_EXTRA!=='undefined') ? (ELVIRA_DISEASE_EXTRA[d.fr]||null) : null;
+    var agro  = (typeof ELVIRA_AGRO!=='undefined') ? (ELVIRA_AGRO[crop]||null) : null;
+
+    function listItems(arr, icon) {
+      if (!arr||!arr.length) return '';
+      return arr.map(function(it){return '<li>'+(icon||'')+it+'</li>';}).join('');
+    }
+
+    var extraHtml = '';
+    if (extra) {
+      var lblT = l==='fr'?'Traitement':'Treatment';
+      var lblP = l==='fr'?'Prévention':'Prevention';
+      var lblC = l==='fr'?'Conséquences':'Consequences';
+      var lblS = l==='fr'?'Solution intégrée':'Integrated solution';
+      extraHtml =
+        '<div class="mc-extra">' +
+        (extra.consequences&&extra.consequences.length?'<div class="mc-section conse"><div class="mc-sec-title">'+lblC+'</div><ul>'+listItems(extra.consequences,'')+'</ul></div>':'') +
+        (extra.traitement&&extra.traitement.length?'<div class="mc-section trait"><div class="mc-sec-title">'+lblT+'</div><ul>'+listItems(extra.traitement,'')+'</ul></div>':'') +
+        (extra.prevention&&extra.prevention.length?'<div class="mc-section prev"><div class="mc-sec-title">'+lblP+'</div><ul>'+listItems(extra.prevention,'')+'</ul></div>':'') +
+        (extra.solution?'<div class="mc-solution"><strong>'+lblS+' : </strong>'+extra.solution+'</div>':'') +
+        '</div>';
+    }
+
+    var agroHtml = '';
+    if (agro) {
+      var lblSaison = l==='fr'?'Saison (Extrême-Nord)':'Season (Far North)';
+      var lblEngr = l==='fr'?'Engrais':'Fertiliser';
+      agroHtml = '<div class="mc-agro">' +
+        '<div class="mc-agro-row"><span class="mc-agro-lbl"> '+lblSaison+'</span><span>'+agro.saison+'</span></div>' +
+        '<div class="mc-agro-row"><span class="mc-agro-lbl"> '+lblEngr+'</span><span>'+agro.engrais+'</span></div>' +
+        '</div>';
+    }
+
+    return "<div class=\"mal-card as\" data-crop=\""+crop+"\" style=\"transition-delay:"+(i%6*0.07)+"s\">"
+      +"<div class=\"mal-top\" style=\"background:linear-gradient(135deg,#"+COLORS[crop]+",#"+COLORS[crop]+"cc)\">"
+      +"<div><div class=\"mal-nom\">"+name+"</div><div class=\"mal-agent\">"+d.agent+"</div></div>"
+      +"<span class=\"mal-crop-tag\">"+cropNom+"</span></div>"
+      +"<div class=\"mal-body\">"
+      +"<div style=\"display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem\">"
+      +"<div class=\"mal-syms\">"+d.symptoms.slice(0,3).map(function(s){return"<span class=\"sym-tag\">"+s.replace(/_/g," ")+"</span>";}).join("")+"</div>"
+      +"</div>"
+      +"<div class=\"mal-desc\">"+desc+"</div>"
+      + extraHtml
+      + agroHtml
+      +"<div style=\"class=\"mal-footer\"\">"
+      +"<a href=\"diagnostic.html?culture="+crop+"\" class=\"mal-link\">Diagnostiquer <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></a>"
+      +"</div></div></div>";
+  }).join("");
+  setTimeout(function(){document.querySelectorAll(".as").forEach(function(el){el.classList.add("visible");});},60);
+}
+function renderOrganic(l) {
+  var grid = document.getElementById('org-grid');
+  if (!grid || typeof ELVIRA_ORGANIC === 'undefined') return;
+  grid.innerHTML = ELVIRA_ORGANIC.map(function(p) {
+    return '<div class="org-card">'
+      +'<div class="org-card-top"><span class="org-card-name">'+(l==='fr'?p.fr:p.en)+'</span><span class="org-badge">'+p.type+'</span></div>'
+      +'<div class="org-targets"> '+(l==='fr'?p.ciblesFr:p.ciblesEn)+'</div>'
+      +'<div class="org-dose"> '+p.dose+'</div>'
+      +'<div class="org-desc">'+(l==='fr'?p.descFr:p.descEn)+'</div>'
+      +'</div>';
+  }).join('');
+}
+function onLangChange(l) { var ab=document.querySelector(".fbtn.active"); renderCards(ab?ab.dataset.filter:"all"); renderOrganic(l); }
+document.getElementById("filter-bar").addEventListener("click",function(e){ var btn=e.target.closest(".fbtn"); if(!btn)return; document.querySelectorAll(".fbtn").forEach(function(b){b.classList.remove("active");}); btn.classList.add("active"); renderCards(btn.dataset.filter); });
+document.addEventListener("DOMContentLoaded",function(){ setLang(L);syncLogos();document.getElementById("hamburger").addEventListener("click",function(){document.getElementById("nav-links").classList.toggle("open");});var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add("visible");});},{threshold:0.1});document.querySelectorAll(".as").forEach(function(el){obs.observe(el);});renderCards("all");renderOrganic(L);var p=new URLSearchParams(window.location.search);if(p.get("culture")){var b=document.querySelector("[data-filter=\""+p.get("culture")+"\"]");if(b)b.click();}});
+</script>
+</body>
+</html>
